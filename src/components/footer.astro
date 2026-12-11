@@ -1,0 +1,142 @@
+
+<footer class="footer">
+
+  <!-- Logo -->
+  <div class="footer-logo">
+    <img src="/images/footer-logo.svg" alt="Fragment logo" />
+  </div>
+
+  <!-- Explore -->
+  <div class="footer-column">
+    <h3>EXPLORE</h3>
+    <a href="#">Shop All</a>
+    <a href="#">About us</a>
+    <a href="#">Our steel</a>
+    <a href="#">Instagram</a>
+  </div>
+
+  <!-- Support -->
+  <div class="footer-column">
+    <h3>SUPPORT</h3>
+    <a href="#">Terms & conditions</a>
+    <a href="#">Shipping & returns</a>
+    <a href="#">Smiley report</a>
+  </div>
+
+  <!-- Contact us -->
+  <div class="footer-column">
+    <h3>CONTACT US</h3>
+    <a href="mailto:Info@fragmnt.dk">Info@fragmnt.dk</a>
+    <p>
+      Bernhard Bangs Alle 25, st th.<br />
+      2000 Frederiksberg - Denmark
+    </p>
+  </div>
+
+  <!-- Back to top -->
+  <div class="footer-column">
+   <a href="#top" class="back-to-top">To the top &uarr;</a>
+  </div>
+  <!-- &uarr; er en HTML-entitet der er en måde at skrive specialtegn på -->
+</footer>
+
+<div class="footer-bottom">
+  <p>&copy; 2026 Fragment</p>
+  <a href="#">Privacy policy</a>
+  <a href="#">Cookies</a>
+  <p>Denmark / DKK</p>
+</div>
+
+<style>
+
+    .footer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 250px;
+  text-align: left;
+  font-family: "Helvetica Neue";
+  padding-top: 2rem;
+  border-top: solid 1px black;
+  padding-bottom: 3rem;
+  border-bottom: solid 1px black;
+}
+/* .footer{
+    display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  font-family: "Helvetica Neue";
+  padding-top: 2rem;
+  border-top: solid 1px black;
+  padding-bottom: 3rem;
+  border-bottom: solid 1px black;
+} */
+
+.footer-column, a, p{
+    text-decoration: none;
+    color: inherit;
+    font-size: 15;
+    font-weight: 300;
+}
+
+.footer-column h3{
+    font-size: 20;
+}
+
+.footer-column{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  font-family: "Helvetica Neue";
+  font-size: 13px;
+  font-weight: 300;
+}
+
+.footer-bottom a {
+  text-decoration: none;
+  color: inherit;
+  font-size: 15;
+  font-weight: 300;
+}
+
+.back-to-top{
+    text-decoration: underline;
+}
+
+
+
+@media (max-width: 600px) {
+  .footer {
+    display: flex;
+    flex-direction: column;
+   padding-left: 3rem;
+    gap: 35px;
+   
+  }
+  .footer-column a, p{
+    font-size: ;
+  }
+
+  .footer-column:last-child{
+    align-self: flex-end;
+    padding-right: 3rem;
+  }
+ 
+  .footer-logo{
+    align-self: center;
+  }
+   .footer-logo img {
+    width: 150px;
+  }
+
+
+}
+
+</style>
