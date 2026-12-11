@@ -181,12 +181,18 @@ import CartMobile from "../img/cart_lille.svg";
     const burger = document.querySelector(".burger");
     const menu = document.querySelector(".menu");
 
-    burger?.addEventListener("click", () => {
-        menu?.classList.toggle("open");
-        burger.classList.toggle("active");
+    if (burger && menu) {
+        burger.addEventListener("click", () => {
+            menu.classList.toggle("open");
+            burger.classList.toggle("active");
 
-        const isOpen = burger.classList.contains("active");
-        burger.setAttribute("aria-expanded", String(isOpen));
-        burger.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-    });
+            if (menu.classList.contains("open")) {
+                burger.setAttribute("aria-expanded", "true");
+                burger.setAttribute("aria-label", "Close menu");
+            } else {
+                burger.setAttribute("aria-expanded", "false");
+                burger.setAttribute("aria-label", "Open menu");
+            }
+        });
+    }
 </script>
