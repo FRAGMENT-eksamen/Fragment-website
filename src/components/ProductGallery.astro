@@ -1,0 +1,30 @@
+<div class="product-gallery">
+    <div class="thumbnails">
+        <div class="thumbnail"></div>
+        <div class="thumbnail"></div>
+        <div class="thumbnail"></div>
+    </div>
+
+    <div class="main-image"></div>
+</div>
+
+<style>
+    .product-gallery{
+        display: grid;
+        grid-template-columns: 1fr 2.5fr;
+        gap: 4px;
+    }
+
+    .thumbnails{
+        display: grid;
+        gap: 4px;
+    }
+.thumbnail{
+    aspect-ratio: 1 / 1;
+    background-color: #e5e5e5;
+}
+
+.main-image{
+    background-color: #e5e5e5;
+}
+</style>
