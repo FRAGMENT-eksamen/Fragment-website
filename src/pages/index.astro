@@ -1,11 +1,76 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Header from '../components/header.astro'
+import Footer from '../components/footer.astro';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Discover Fragment – Danish design in stainless steel." />
+    <title>Fragment – Stainless Steel Design</title>
+  </head>
+
+  <body id="top">
+    <!-- <Header /> -->
+
+    <main>
+      <section class="hero">
+		<div class="sektion1_hero">
+			<img src="/images/hero-logo.webp" alt="">
+			<p>Stainless steel tableware.</p>
+		</div>
+		<div class="sektion2_hero">
+			<img src="/images/forside-hero.webp" alt="">
+		</div>
+	  </section>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+ .hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 100%;
+}
+
+/* Sektion 1 */
+.sektion1_hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10rem;
+}
+
+.sektion1_hero img {
+  width: 30%;
+  height: auto;
+}
+
+.sektion1_hero p {
+  margin-top: 20px;
+}
+
+/* Sektion 2 */
+.sektion2_hero {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sektion2_hero img {
+  display: block;
+  width: 100%;
+  height: 900px;
+  object-fit: cover;
+  object-position: center;
+  /* 
+- height: 600px; bestemmer billedets synlige højde.
+- object-fit: cover; beskærer billedet, så det fylder hele området uden at blive forvrænget.
+- object-position: center; sørger for, at beskæringen sker ligeligt fra top og bund. */
+}
+</style>
