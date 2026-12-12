@@ -1,9 +1,8 @@
 ---
 import LogoDesktop from "../assets/logo_stort.svg";
 import LogoMobile from "../assets/logo_lille.svg";
-import CartDesktop from "../img/cart_stor.svg";
-import CartMobile from "../img/cart_lille.svg";
 ---
+
 <header>
     <a href="/" class="logo" aria-label="Fragment home">
         <LogoDesktop class="desktop" />
@@ -18,6 +17,7 @@ import CartMobile from "../img/cart_lille.svg";
         </nav>
 
         <button class="burger"
+            type="button"
             aria-label="Open menu"
             aria-expanded="false"
             aria-controls="mobile-menu">
@@ -27,8 +27,8 @@ import CartMobile from "../img/cart_lille.svg";
         </button>
 
         <a href="/cart" class="cart" aria-label="Shopping cart">
-            <CartDesktop class="desktop" />
-            <CartMobile class="mobile" />
+            <img src="/img/cart_stor.svg" class="desktop" alt="" />
+            <img src="/img/cart_lille.svg" class="mobile" alt="" />
         </a>
     </div>
 </header>
