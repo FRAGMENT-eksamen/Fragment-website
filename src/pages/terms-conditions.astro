@@ -1,0 +1,164 @@
+
+---
+import Header from '../components/header.astro';
+import Footer from '../components/footer.astro';
+---
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service – Fragment</title>
+  <meta name="description" content="Fragment terms of service." />
+</head>
+
+<body>
+  <Header />
+
+  <main class="vilkaar-side">
+
+    <section class="vilkaar-indhold">
+
+      <h1>Terms of service</h1>
+
+      <h2>Payments</h2>
+
+      <p>
+        We accept following payment methods on our website:
+      </p>
+
+      <ul>
+        <li>VISA</li>
+        <li>MasterCard</li>
+        <li>MaestroCard</li>
+        <li>American Express</li>
+      </ul>
+
+      <p>
+        When you pay for your purchase you confirm that you have
+        the right to use the chosen payment method.
+      </p>
+
+      <h2>Card Payments (Visa, MasterCard)</h2>
+
+      <p>
+        Fragment does not charge any fees when payments are made
+        with debit- and credit card. Bear in mind your bank/credit
+        card company may add transaction fees. Fragment does not
+        take responsibility for transaction fees charged by your
+        bank/credit card company and we do not refund these fees.
+        The rate for your local currency is decided by your bank.
+        When you make a payment by card the value of the purchase
+        is reserved from your account and the payment isn’t drawn
+        until the order has been shipped. All card transactions
+        are made safely with our payment system and your card
+        details are handled. Fragment does not have access to
+        your card details.
+      </p>
+
+      <h2>Credit Check</h2>
+
+      <p>
+        Fragment reserve the right to cancel orders made by
+        customers that aren’t considered creditworthy or have
+        a negative credit history.
+      </p>
+
+      <h2>Agreements with third party service providers</h2>
+
+      <p>
+        In relation to the above payment methods with are services
+        made available by third party service providers (i.e. PayPal),
+        Fragment undertakes no responsibility or liability. For
+        these services specific terms and conditions apple. We
+        encourage you to read such terms and conditions carefully,
+        as they constitute an agreement between you and the
+        relevant third party service provider.
+      </p>
+
+    </section>
+
+  </main>
+
+  <Footer />
+</body>
+</html>
+
+<style>
+
+/* alle class og css-layout er bare kopieret fra shipping-returns.astro-siden, så det har det samme layout. */
+
+:global(body) {
+  margin: 0;
+  padding: 0;
+}
+
+.vilkaar-side {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 180px 20px 120px;
+  font-family: "Helvetica Neue", sans-serif;
+  text-align: left;
+}
+
+.vilkaar-indhold {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.vilkaar-side h1 {
+  font-size: 42px;
+  font-weight: 400;
+  margin: 0 0 50px;
+}
+
+.vilkaar-side h2 {
+  font-size: 21px;
+  font-weight: 400;
+  margin: 45px 0 20px;
+}
+
+.vilkaar-side p,
+.vilkaar-side li {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.vilkaar-side p {
+  margin: 0 0 25px;
+}
+
+.vilkaar-side ul {
+  padding-left: 25px;
+  margin: 0 0 25px;
+}
+
+.vilkaar-side li {
+  margin-bottom: 5px;
+}
+
+/* MOBIL */
+
+@media (max-width: 768px) {
+  .vilkaar-side {
+    padding: 130px 7% 80px;
+  }
+
+  .vilkaar-side h1 {
+    font-size: 32px;
+    margin-bottom: 35px;
+  }
+
+  .vilkaar-side h2 {
+    font-size: 19px;
+    margin: 35px 0 15px;
+  }
+
+  .vilkaar-side p,
+  .vilkaar-side li {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+</style>
