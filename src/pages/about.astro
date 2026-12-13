@@ -1,0 +1,416 @@
+---
+import Header from '../components/header.astro';
+import Footer from '../components/footer.astro';
+import Knapper from '../components/knapper.astro';
+
+import Fragment1 from '../assets/fragment1.webp';
+import Fragment2 from '../assets/fragment2.webp';
+import Fragment3 from '../assets/fragment3.webp';
+import Fragment4 from '../assets/fragment4.webp';
+import HvidLogo from '../assets/hvid-logo.svg';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About – Fragment</title>
+  </head>
+
+  <body>
+    <Header />
+
+    <main>
+
+      <!-- INTRO -->
+
+      <section class="intro">
+        <div class="logo">
+          <HvidLogo class="logo" />
+        </div>
+
+        <h1>Welcome to FRAGMENT </h1>
+        <p>Where innovative design meets functional elegance.</p>
+      </section>
+
+      <!-- ABOUT FRAGMENT -->
+
+      <section class="about">
+        <div class="tekst">
+          <h2>About FRAGMENT</h2>
+
+          <p>
+            Fragment is a Danish design brand creating tableware in stainless steel.
+            With a focus on minimalism, we combine the raw character of steel
+            with a soft and elegant aesthetic.
+          </p>
+
+          <p>
+            We are two Danish entrepreneurs with different professional backgrounds
+            and a shared passion for design, creativity and interiors.
+            The story of Fragment began with a minimalist stainless steel cup,
+            which laid the foundation for the collection we offer today.
+          </p>
+
+          <p>
+            Our ambition is to make good design accessible and create products
+            that bring character and personality to the home.
+          </p>
+        </div>
+
+        <img src={Fragment1.src} alt="Fragment products" />
+      </section>
+
+      <!-- MATERIAL -->
+
+      <section class="material">
+        <div class="tekst">
+          <h2>304 stainless steel</h2>
+
+          <p>
+            Stainless steel is at the heart of our design.
+            We use 304 stainless steel for its durability, strength
+            and timeless appearance.
+          </p>
+
+          <p>
+            Its natural reflections and smooth surfaces give each piece
+            a distinct character. The combination of functionality
+            and a clean, elegant finish makes stainless steel an essential
+            part of our collection.
+          </p>
+        </div>
+
+        <img src={Fragment2.src} alt="Stainless steel bowls" />
+      </section>
+
+      <!-- EVERYDAY LIFE -->
+
+      <section class="everyday">
+        <div class="tekst">
+          <h2>Designed for everyday life</h2>
+
+          <p>
+            We believe that design is meant to be used and experienced.
+            That is why our products combine aesthetics with functionality.
+          </p>
+
+          <p>
+            Our collection is designed to be a natural part of everyday life,
+            both as practical objects and decorative elements in the home.
+            Through our products, we want to inspire creativity and encourage
+            personal expression in the way people use and style their homes.
+          </p>
+        </div>
+
+        <img src={Fragment3.src} alt="Fragment tableware" />
+      </section>
+
+      <!-- BUSINESS -->
+
+      <section class="business">
+        <div class="tekst">
+          <h2>Business & large orders</h2>
+
+          <p>
+            Are you a business customer interested in placing a larger order?
+            Feel free to contact us via email.
+          </p>
+
+          <div class="kontakt">
+            <Knapper tekst="Contact us" variant="primary" />
+          </div>
+        </div>
+
+        <img src={Fragment4.src} alt="Fragment steel collection" />
+      </section>
+
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+
+  /* GENEREL STYLING */
+
+  body {
+    margin: 0;
+  }
+
+  main {
+    font-family: "Helvetica Neue", Helvetica, sans-serif;
+  }
+
+  section {
+    padding: 40px 37px;
+  }
+
+  h2 {
+    font-size: 19px;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  section img {
+    width: 100%;
+    display: block;
+    margin-top: 40px;
+  }
+
+  /* INTRO */
+
+.intro {
+    background-color: #460e2c;
+    color: white;
+    padding: 70px 15px 60px 45px;
+    display: flex;
+    flex-direction: column;
+}
+
+  .logo {
+    display: block;
+    width: 146px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .intro > .logo {
+    order: 3;
+    margin: 50px auto 0;
+  }
+
+  .intro h1 {
+    order: 1;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto 10px;
+    text-align: left;
+  }
+
+  .intro p {
+    order: 2;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  /* BUSINESS */
+
+  .kontakt {
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  .business {
+    padding-bottom: 100px;
+  }
+
+
+  /* DESKTOP */
+
+  @media (min-width: 769px) {
+
+    /* HEADER */
+
+    :global(header) {
+      background: #460e2c !important;
+      padding: 0 !important;
+    }
+
+    :global(header .logo) {
+      background-color: white;
+      width: 53%;
+      padding: 70px 5%;
+      box-sizing: border-box;
+    }
+
+    :global(header .navigation) {
+      padding: 40px 5% 0 0;
+      align-self: flex-start;
+    }
+
+    :global(header nav a) {
+      color: white !important;
+    }
+
+    :global(header .cart img) {
+      filter: brightness(0) invert(1);
+    }
+
+    /* INTRO */
+
+    .intro {
+      display: grid;
+      grid-template-columns: 53% 47%;
+      grid-template-rows: auto auto;
+      align-content: center;
+      padding: 140px 8% 110px;
+      padding-left: max(7%, calc((100% - 1200px) / 2));
+    }
+
+    .intro > .logo {
+      order: 0;
+      grid-column: 2;
+      grid-row: 1 / 3;
+      width: 240px;
+      margin: 0 auto;
+      position: relative;
+      transform: translate(60px, -160px);
+      z-index: 11;
+      height: 0;
+    }
+
+    .intro .logo svg {
+      width: 100%;
+      height: auto;
+      margin: 0;
+    }
+
+    .intro h1 {
+      order: 0;
+      grid-column: 1;
+      grid-row: 1;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.4;
+      width: auto;
+      max-width: none;
+      margin: 0 0 6px;
+      text-align: left;
+    }
+
+    .intro p {
+      order: 0;
+      grid-column: 1;
+      grid-row: 2;
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.4;
+      width: auto;
+      max-width: 320px;
+      margin: 0;
+      text-align: left;
+    }
+
+    /* TEKST OG BILLEDER */
+
+    .about,
+    .material,
+    .everyday,
+    .business {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 50px 7%;
+    }
+
+    .about {
+      padding-top: 100px;
+    }
+
+    /* TEKST */
+
+    .tekst {
+      max-width: 450px;
+      width: 100%;
+    }
+
+    .tekst h2 {
+      font-size: 21px;
+      text-align: left;
+      margin: 0 0 40px;
+    }
+
+    .tekst p {
+      font-size: 16px;
+      line-height: 1.5;
+      margin: 0 0 16px;
+    }
+
+    .tekst p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    /* BILLEDER */
+
+    .about img,
+    .material img,
+    .everyday img,
+    .business img {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      margin: 0;
+    }
+
+    /* BILLEDER TIL HØJRE */
+
+    .about .tekst,
+    .everyday .tekst {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .about img,
+    .everyday img {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+
+    /* BILLEDER TIL VENSTRE */
+
+    .material img,
+    .business img {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .material .tekst,
+    .business .tekst {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: center;
+    }
+
+    /* BUSINESS & LARGE ORDERS */
+
+    .business .tekst {
+      align-self: start;
+      padding-top: 60px;
+    }
+
+    .business .tekst h2 {
+      margin-bottom: 25px;
+    }
+
+    .business .kontakt {
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    .business {
+      padding-bottom: 150px;
+    }
+
+  }
+
+</style>
