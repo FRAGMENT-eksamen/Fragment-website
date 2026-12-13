@@ -1,0 +1,201 @@
+
+---
+import Header from '../components/header.astro';
+import Footer from '../components/footer.astro';
+---
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipping & Returns – Fragment</title>
+  <meta name="description" content="Fragment shipping and returns policy." />
+</head>
+
+<body>
+  <Header />
+
+  <main class="vilkaar-side">
+
+    <section class="shipping-sektion">
+      <h1>Shipping policy</h1>
+
+      <h2>Deliveries</h2>
+
+      <p>
+        At the website, you can find information regarding expected
+        delivery times. Orders made from the website is delivered
+        with DHL through Europe from Denmark (please bare in mind,
+        if your country isn't a part of EU will you get charged for
+        custom-fees). When your order has been shipped you’ll receive
+        a shipping confirmation email with information about how
+        your order has been shipped, how to track the parcel and
+        estimated day of delivery.
+      </p>
+
+      <p>
+        Please note that it is not possible to combine shipping on
+        two separate orders.
+      </p>
+
+      <h2>Unclaimed/Undelivered Packages</h2>
+
+      <p>
+        If you don’t collect the parcel or if you’re not available
+        to accept the parcel on the scheduled date for delivery
+        the parcel will be returned to us. We will then charge a
+        fee for shipping and administrative costs of the unclaimed
+        parcel. The fee charged as follows 30 EUR.
+      </p>
+    </section>
+
+
+    <section class="refund-sektion">
+      <h1>Refund policy</h1>
+
+      <h2>Returns</h2>
+
+      <p>
+        We have a 60-day return policy counted from the day you received
+        your order. Returns need to be notified and returned to us within
+        these 60 days, non used.
+      </p>
+
+      <p>
+        In order to approve your return, we first need to see proof that
+        the product is in un-used condition and that packaging such as
+        the box isn’t taped on or damaged in any other way. In the case
+        of us receiving a return that we haven’t approved the product
+        will be returned back to sender.
+      </p>
+
+      <p>
+        Fragment does not refund any shipping expenses paid by the customer.
+        If the product is faulty or misdirected, we will provide you with
+        a return shipping label after you have contacted us.
+      </p>
+
+      <p>
+        As a customer it's your responsibility to make sure that your
+        return gets delivered to us if the return has been made on your
+        own initiative. Fragment does not in any situation take
+        responsibility for a return until it has been delivered to our
+        Returns department.
+      </p>
+
+      <h2>Return address</h2>
+
+      <p>
+        Birkevej 35, 2635 Ishøj, Denmark
+      </p>
+
+      <p>CVR-nr.: 46579356</p>
+
+      <h2>Complaints</h2>
+
+      <p>
+        If there’s something wrong with a product that you’ve received
+        or if we’ve sent you the wrong product by mistake we will replace
+        the faulty/misdirected product free of charge if we still have
+        it in stock. If we don’t have it in stock we will issue a full
+        refund (except for custom & VAT charges, currency exchange rates
+        and other fees charged by your bank).
+      </p>
+
+      <p>
+        If you want to file a complaint we ask you to first contact us
+        either via the contact form on our website. The complaint shall
+        be filed without undue delay after the fault was noticed or
+        should have been noticed by you. You will be asked to provide
+        photos of the faulty product so that we can determine whether
+        the complaint is approved or not.
+      </p>
+
+      <h2>Refunds</h2>
+
+      <p>
+        Refunds can only be issued to the same account/card that was
+        used for the purchase. If the chosen payment method for the
+        order is payment by way of invoice or Collect On Delivery,
+        the refund is issued to the account you provide when you
+        return the product.
+      </p>
+    </section>
+
+
+  </main>
+
+  <Footer />
+</body>
+</html>
+
+<style>
+:global(body) {
+  margin: 0;
+  padding: 0;
+}
+
+.vilkaar-side {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 180px 20px 120px;
+  font-family: "Helvetica Neue", sans-serif;
+  text-align: left;
+}
+
+.refund-sektion,
+.shipping-sektion {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.refund-sektion {
+  margin-top: 100px;
+}
+
+.vilkaar-side h1 {
+  font-size: 42px;
+  font-weight: 400;
+  margin: 0 0 50px;
+}
+
+.vilkaar-side h2 {
+  font-size: 21px;
+  font-weight: 400;
+  margin: 45px 0 20px;
+}
+
+.vilkaar-side p {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.8;
+  margin: 0 0 25px;
+}
+
+/* MOBIL */
+
+@media (max-width: 768px) {
+  .vilkaar-side {
+    padding: 130px 7% 80px;
+  }
+
+  .vilkaar-side h1 {
+    font-size: 32px;
+    margin-bottom: 35px;
+  }
+
+  .vilkaar-side h2 {
+    font-size: 19px;
+    margin: 35px 0 15px;
+  }
+
+  .vilkaar-side p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .shipping-sektion {
+    margin-top: 70px;
+  }
+}
+</style>
