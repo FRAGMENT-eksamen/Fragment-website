@@ -12,7 +12,7 @@ import Footer from '../components/footer.astro';
   </head>
 
   <body id="top">
-    <!-- <Header /> -->
+    <Header />
 
     <main>
       <section class="hero">
@@ -24,13 +24,77 @@ import Footer from '../components/footer.astro';
 			<img src="/images/forside-hero.webp" alt="">
 		</div>
 	  </section>
+
+ <section class="explore_collection">
+        <h2>Explore the collection</h2>
+
+    <div class="explore_cards">
+         <a href="#">
+         <img src="/images/explore1.webp" alt="Explore product 1">
+         </a>
+
+         <a href="#">
+         <img src="/images/explore2.webp" alt="Explore product 2">
+         </a>
+
+         <a href="#">
+         <img src="/images/explore3.webp" alt="Explore product 3">
+         </a>
+
+         <a href="#">
+         <img src="/images/explore4.webp" alt="Explore product 4">
+         </a>
+
+         <a href="#">
+         <img src="/images/explore5.webp" alt="Explore product 5">
+         </a>
+     </div>
+
+     <div class="explore_button">
+     <!-- Her kommer knappen -->
+     </div>
+</section>
+
+<section class="about-sektion">
+	<picture>
+    <!-- Mobilbillede -->
+    <source
+      media="(max-width: 768px)"
+      srcset="/images/mobil_glas-billede.webp"
+    >
+
+    <!-- Desktopbillede -->
+    <img src="/images/glas_billede.webp" alt="">
+  </picture>
+	<div class="about-tekst">
+		<h2>Designed to stay.</h2>
+		<p>At Fragment, we create home décor pieces that are beautiful, built to last, and tell a unique story. Our minimalist Danish designs add a touch of cool elegance to your home. Committed to sustainability, we ensure our products feel good to own.</p>
+		<!-- her kommer der en knao -->
+	</div>
+</section>
     </main>
 
     <Footer />
   </body>
 </html>
 
+
+
 <style>
+
+:global(body) {
+  margin: 0;
+  padding: 0;
+}
+
+p, h1, h2{
+	font-family: "Helvetica Neue";
+}
+ .sektion1_hero p{
+	font-family: "Helvetica Neue";
+	font-size: 32;
+	font-weight: 250;
+ }
  .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -72,5 +136,182 @@ import Footer from '../components/footer.astro';
 - height: 600px; bestemmer billedets synlige højde.
 - object-fit: cover; beskærer billedet, så det fylder hele området uden at blive forvrænget.
 - object-position: center; sørger for, at beskæringen sker ligeligt fra top og bund. */
+}
+
+/* EXPLORE COLLECTION */
+.explore_collection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  padding: 150px 0;
+  gap: 40px;
+}
+
+.explore_collection h2 {
+  margin: 0;
+}
+
+.explore_cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+  gap: 0;
+}
+
+.explore_cards a {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.explore_cards img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+/* ^
+- repeat(5, 1fr) giver fem lige brede kolonner.
+- gap: 0 fjerner mellemrummet mellem billederne.
+- width: 100% får grid'et til at fylde hele bredden.
+- aspect-ratio: 1 / 1 gør billederne kvadratiske.
+- object-fit: cover sørger for, at billederne beskæres frem for at blive strukket. */
+
+/* ABOUT SEKTION */
+
+.about-sektion {
+  position: relative;
+  width: 100%;
+  height: 1100px;
+  overflow: hidden;
+  
+}
+
+.about-sektion picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Billedet fylder hele sektionen */
+.about-sektion img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Teksten placeres oven på billedet */
+.about-tekst {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 30%;
+  color: white;
+}
+
+.about-tekst h2{
+	font-size: 48;
+}
+.about-tekst p{
+	font-size: 20;
+	font-weight: 300;
+}
+
+
+:global(header) {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 10;
+  }
+
+ 
+
+
+@media (max-width: 768px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Sektion 2 øverst */
+  .sektion2_hero {
+    order: 1;
+    width: 100%;
+  }
+
+  /* Sektion 1 nederst */
+  .sektion1_hero {
+    order: 2;
+    width: 100%;
+    padding: 40px 0;
+	gap: 1rem;
+  }
+
+  .sektion2_hero img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+  }
+
+  .sektion1_hero p{
+	font-family: "Helvetica Neue";
+	font-size: 20;
+	font-weight: 250;
+ }
+
+ /* EXPLORE COLLECTION */
+
+ .explore_collection{
+	padding: 50px 0;
+ }
+ .explore_cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    width: 100%;
+  }
+
+  .explore_cards a {
+    width: 100%;
+  }
+
+  .explore_cards img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  /* Herunder ændrer jeg rækkefølgen på billederne ved hjælp af order, så de vises i den ønskede rækkefølge på mobil.
+Samtidig skjuler jeg det femte billede. */
+.explore_cards a:nth-child(1) { order: 1; }
+.explore_cards a:nth-child(2) { order: 2; }
+.explore_cards a:nth-child(3) { order: 4; }
+.explore_cards a:nth-child(4) { order: 3; }
+.explore_cards a:nth-child(5) {
+  display: none;
+}
+
+.about-sektion {
+  height: 650px;
+}
+.about-tekst{
+	width: 50%;
+	top: 50%;
+}
+.about-tekst h2{
+	font-size: 20;
+}
+.about-sektion p{
+	font-size: 15;
+}
 }
 </style>
