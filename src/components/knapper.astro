@@ -1,0 +1,75 @@
+---
+// Modtager information fra den side, hvor knappen bruges.
+// tekst = knappens tekst
+// link = knappens destination
+// variant = knappens design
+
+const { tekst, link, variant = "primary" } = Astro.props;
+---
+
+<!-- Hvis der er et link, bruges a-tag.
+     Ellers bruges button-tag. -->
+
+{link ? (
+  <a href={link} class={`knap ${variant}`}>{tekst}</a>
+) : (
+  <button type="button" class={`knap ${variant}`}>{tekst}</button>
+)}
+
+<style>
+  /* MOBIL */
+
+  .knap {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 120px;
+    min-height: 36px;
+    padding: 6px 24px;
+    font-family: "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 15px;
+    text-decoration: none;
+    border: none;
+    border-radius: 30px;
+    box-sizing: border-box;
+    box-shadow: 0 3px 4px #00000030;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .primary {
+    background-color: #460e2c;
+    color: white;
+  }
+
+  .secondary {
+    background-color: white;
+    color: black;
+  }
+
+  .cart {
+    background-color: #460e2c;
+    color: white;
+    width: 100%;
+    border-radius: 4px;
+  }
+
+  /* HOVER */
+
+  @media (hover: hover) {
+    .knap:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  /* DESKTOP */
+
+  @media (min-width: 768px) {
+    .knap {
+      min-width: 160px;
+      min-height: 38px;
+      font-size: 16px;
+      padding: 6px 30px;
+    }
+  }
+</style>
