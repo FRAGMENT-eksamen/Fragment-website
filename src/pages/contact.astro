@@ -1,0 +1,238 @@
+
+---
+import Header from '../components/header.astro';
+import Footer from '../components/footer.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Contact Fragment – General and business enquiries." />
+    <title>Contact – Fragment</title>
+  </head>
+
+  <body>
+    <Header />
+
+    <main class="kontakt-side">
+
+      <section class="kontakt-intro">
+
+        <div class="kontakt-tekst">
+          <h1>Contact</h1>
+
+          <p>
+            Whether you have a question about our products, an order
+            or a business enquiry, we'd love to hear from you.
+          </p>
+
+          <p>
+            For general enquiries, contact us at 
+            <a href="mailto:info@fragmnt.dk"> info@fragmnt.dk </a> 
+              or use the contact form below.
+          </p>
+
+          <div class="erhverv-henvendelse">
+            <h2>Business enquiries</h2>
+
+            <p>
+              Interested in stocking Fragment or placing a larger order?
+              Get in touch to request a quote or discuss your needs.
+            </p>
+          </div>
+        </div>
+
+        <div class="kontakt-formular">
+          <h2>Contact form</h2>
+
+          <form>
+            <div class="formular-felt">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+
+            <div class="formular-felt">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+
+            <div class="formular-felt">
+              <label for="company">Company (optional)</label>
+              <input type="text" id="company" name="company" />
+            </div>
+
+            <div class="formular-felt">
+              <label for="phone">Phone number (optional)</label>
+              <input type="tel" id="phone" name="phone" />
+            </div>
+
+            <div class="formular-felt">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+
+            <button type="submit">Send</button>
+          </form>
+        </div>
+
+      </section>
+
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+:global(body) {
+  margin: 0;
+  padding: 0;
+}
+
+.kontakt-side {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 180px 10% 120px;
+  font-family: "Helvetica Neue";
+}
+
+.kontakt-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.kontakt-tekst h1 {
+  font-size: 64px;
+  font-weight: 400;
+  margin: 0 0 35px;
+}
+
+.kontakt-tekst p {
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 25px;
+}
+
+.kontakt-tekst a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.erhverv-henvendelse {
+  margin-top: 55px;
+}
+
+.erhverv-henvendelse h2,
+.kontakt-formular h2 {
+  font-size: 25px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+
+
+/* KONTAKTFORMULAR */
+
+.kontakt-formular {
+  width: 100%;
+}
+
+.kontakt-formular form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.formular-felt {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.formular-felt label {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.formular-felt input,
+.formular-felt textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  border-bottom: 1px solid #999;
+  border-radius: 0;
+  padding: 12px 0;
+  font-family: inherit;
+  font-size: 16px;
+  background: transparent;
+  outline: none;
+}
+
+.formular-felt input:focus,
+.formular-felt textarea:focus {
+  border-bottom: 1px solid #280E11;
+}
+
+.formular-felt textarea {
+  resize: vertical;
+}
+
+.kontakt-formular button {
+  align-self: flex-start;
+  padding: 14px 45px;
+  margin-top: 10px;
+  border: 1px solid #280E11;
+  background: black;
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+/* skal tjekke efter laura har lavet knapper */
+.kontakt-formular button:hover {
+  background: transparent;
+  color: #280E11;
+}
+
+/* MOBIL */
+
+@media (max-width: 768px) {
+
+  .kontakt-side {
+    padding: 130px 7% 80px;
+  }
+
+  .kontakt-intro {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .kontakt-tekst h1 {
+    font-size: 44px;
+    margin-bottom: 25px;
+  }
+
+  .kontakt-tekst p {
+    font-size: 16px;
+  }
+
+  .erhverv-henvendelse {
+    margin-top: 40px;
+  }
+
+  .kontakt-formular h2 {
+    font-size: 23px;
+  }
+
+  .kontakt-formular button {
+    width: 100%;
+  }
+}
+</style>
