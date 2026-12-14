@@ -37,20 +37,22 @@ import LogoMobile from "../assets/logo_lille.svg";
     /* Desktop */
 
     header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 40px 80px;
-        background: transparent;
-        position: relative;
-        z-index: 10;
-    }
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 40px 0;
+    background: transparent;
+    position: relative;
+    z-index: 10;
+}
 
     .navigation {
-        display: flex;
-        align-items: center;
-        gap: 32px;
-    }
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    justify-self: end;
+    padding-right: 80px;
+}
 
     nav {
         display: flex;
@@ -71,10 +73,14 @@ import LogoMobile from "../assets/logo_lille.svg";
     }
 
     .logo,
-    .cart {
-        display: flex;
-        align-items: center;
-    }
+.cart {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    justify-self: center;
+}
 
     .mobile,
     .burger {
@@ -104,11 +110,12 @@ import LogoMobile from "../assets/logo_lille.svg";
         }
 
         .navigation {
-            grid-column: 3;
-            grid-row: 1;
-            justify-self: end;
-            gap: 12px;
-        }
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    gap: 12px;
+    padding-right: 0;
+}
 
         /* Burgermenu */
 
