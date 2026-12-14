@@ -1,0 +1,62 @@
+
+---
+const { product } = Astro.props;
+---
+
+<article class="product-card">
+  <img src={product.image} alt={product.name} />
+
+  <div class="product-info">
+    <h2>{product.name}</h2>
+
+    <p>
+      {product.price ?? product.price_table_set}
+      {product.price && product.price_table_set
+        ? ` - ${product.price_table_set}`
+        : ""}
+      DKK
+    </p>
+  </div>
+</article>
+
+<style>
+  .product-card {
+    width: 100%;
+  }
+
+  .product-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+  }
+
+  .product-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  p {
+    font-size: 16px;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    h2 {
+      font-size: 16px;
+    }
+
+    p {
+      font-size: 15px;
+    }
+  }
+</style>

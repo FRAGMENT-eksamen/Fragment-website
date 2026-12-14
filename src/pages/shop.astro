@@ -1,0 +1,272 @@
+
+---
+// @ts-nocheck
+import Header from "../components/header.astro";
+import Footer from "../components/footer.astro";
+import ProductCard from "../components/productCard.astro";
+
+const response = await fetch(
+  "https://snspnzafvoamrzlelnjm.supabase.co/rest/v1/Products?select=*",
+  {
+    headers: {
+      apikey: "sb_publishable_w7BfWAsMDDvQdeRV6NKyaA_DjQ7h_yq",
+    },
+  }
+);
+
+if (!response.ok) {
+  throw new Error(`API-fejl: ${response.status}`);
+}
+const products = await response.json();
+
+console.log(products);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop | Fragment</title>
+  </head>
+
+  <body>
+    <Header />
+
+    
+<main>
+
+  <!-- HERO-SEKTION -->
+
+  <section class="shop-hero">
+    <div class="hero-text">
+      <h1>Tableware</h1>
+      <p>
+        Designed to be used, stacked, shared,
+        scratched, washed, and passed around
+        the table again.
+      </p>
+    </div>
+
+    <img
+      src="/img/shop-hero.webp"
+      alt="Fragment tableware"
+    />
+  </section>
+
+
+  <!-- PRODUKTSEKTION -->
+
+  <section class="shop-products">
+
+    <!-- De første fire produkter og stemningsbillede -->
+
+    <div class="product-block">
+
+      <div class="product-grid">
+        {
+          products.slice(0, 4).map((product) => (
+            <ProductCard product={product} />
+          ))
+        }
+      </div>
+
+      <div class="mood-image">
+        <img
+          src="/img/shop_1.webp"
+          alt="Fragment tableware styling"
+        />
+      </div>
+
+    </div>
+
+
+    <!-- De sidste fire produkter og stemningsbillede -->
+
+    <div class="product-block reverse">
+
+      <div class="product-grid">
+        {
+          products.slice(4, 8).map((product) => (
+            <ProductCard product={product} />
+          ))
+        }
+      </div>
+
+      <div class="mood-image">
+        <img
+          src="/img/shop_2.webp"
+          alt="Fragment tableware on a dining table"
+        />
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+    <Footer />
+  </body>
+</html>
+
+
+<style>
+
+  body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+  /* HERO-SEKTION */
+
+  .shop-hero {
+   display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 450px;
+  }
+
+  .hero-text {
+    background-color: #490D2E;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 110px;
+    box-sizing: border-box;
+  }
+
+  .hero-text h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+
+  .hero-text p {
+    font-size: 20px;
+    line-height: 1.4;
+    max-width: 350px;
+    margin: 0;
+  }
+
+  .shop-hero img {
+    width: 100%;
+    height: 630px;
+    margin-top: -180px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+
+  /* PRODUKTSEKTION */
+
+  .shop-products {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  /* Opdeling mellem produkter og stemningsbillede */
+  .product-block {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  /* Fire produkter fordelt på to kolonner */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+
+  /* STEMNINGSBILLEDER */
+
+  .mood-image {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mood-image img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Placere det andet stemningsbillede til venstre */
+  .reverse .mood-image {
+    order: -1;
+  }
+
+
+  /* MOBILVERSION */
+
+  @media (max-width: 768px) {
+
+    /* Hero */
+
+    .shop-hero {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      height: auto;
+    }
+
+    .shop-hero img {
+      margin-top: 0;
+        height: auto;
+    }
+
+    .hero-text {
+      padding: 40px 30px;
+      text-align: center;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 20px;
+    }
+
+    .hero-text p {
+      font-size: 16px;
+    }
+
+
+    /* Produkter */
+
+    .shop-products {
+      margin: 30px auto;
+      padding: 0 16px;
+      gap: 30px;
+    }
+
+    .product-block {
+      grid-template-columns: 1fr;
+    }
+
+    .product-grid {
+      gap: 16px;
+    }
+
+
+    /* Stemningsbilleder */
+
+    .mood-image {
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Placere stemningsbilledet efter produkterne */
+    .reverse .mood-image {
+      order: 0;
+    }
+  }
+</style>
+
