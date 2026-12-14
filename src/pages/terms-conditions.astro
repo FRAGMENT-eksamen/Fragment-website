@@ -2,6 +2,7 @@
 ---
 import Header from '../components/header.astro';
 import Footer from '../components/footer.astro';
+import "../styles/generel.css"
 ---
 
 <html lang="en">
@@ -86,48 +87,6 @@ import Footer from '../components/footer.astro';
 
 <style>
 
-/* alle class og css-layout er bare kopieret fra shipping-returns.astro-siden, så det har det samme layout. */
-
-:global(body) {
-  margin: 0;
-  padding: 0;
-}
-
-.vilkaar-side {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 180px 20px 120px;
-  font-family: "Helvetica Neue", sans-serif;
-  text-align: left;
-}
-
-.vilkaar-indhold {
-  max-width: 750px;
-  margin: 0 auto;
-}
-
-.vilkaar-side h1 {
-  font-size: 42px;
-  font-weight: 400;
-  margin: 0 0 50px;
-}
-
-.vilkaar-side h2 {
-  font-size: 21px;
-  font-weight: 400;
-  margin: 45px 0 20px;
-}
-
-.vilkaar-side p,
-.vilkaar-side li {
-  font-size: 16px;
-  font-weight: 300;
-  line-height: 1.8;
-}
-
-.vilkaar-side p {
-  margin: 0 0 25px;
-}
 
 .vilkaar-side ul {
   padding-left: 25px;
@@ -141,21 +100,7 @@ import Footer from '../components/footer.astro';
 /* MOBIL */
 
 @media (max-width: 768px) {
-  .vilkaar-side {
-    padding: 130px 7% 80px;
-  }
 
-  .vilkaar-side h1 {
-    font-size: 32px;
-    margin-bottom: 35px;
-  }
-
-  .vilkaar-side h2 {
-    font-size: 19px;
-    margin: 35px 0 15px;
-  }
-
-  .vilkaar-side p,
   .vilkaar-side li {
     font-size: 15px;
     line-height: 1.7;
