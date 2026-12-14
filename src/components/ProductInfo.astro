@@ -1,0 +1,36 @@
+---
+interface Props {
+    title?: string;
+    price?: number;
+    description?: string | null;
+    size?: string | null;
+}
+
+const { title, price, description, size } = Astro.props;
+---
+
+<div class="product-info">
+    <h1>{title}</h1>
+    <p>{price} DKK</p>
+    <p>{description}</p>
+    {size && <p>Size: {size}</p>}
+</div>
+
+<style>
+    .product-info{
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    h1{
+        font-size: 32px;
+        margin: 0;
+    }
+
+    @media (min-width: 768px){
+        h1 {
+            font-size: 48px;
+        }
+    }
+</style>

@@ -1,5 +1,6 @@
 ---
 import ProductGallery from "../components/ProductGallery.astro";
+import ProductInfo from "../components/ProductInfo.astro";
 
 export function getStaticPaths() {
     return [{params: {id: "1"} }];
@@ -7,7 +8,21 @@ export function getStaticPaths() {
 ---
 
 <main class="singleview">
-    <ProductGallery />
+    <ProductGallery 
+    title="Coupe Tall"
+    mainImage="https://snspnzafvoamrzlelnjm.supabase.co/storage/v1/object/public/Product-img/coupe-tall.webp"
+    images={[
+        "https://snspnzafvoamrzlelnjm.supabase.co/storage/v1/object/public/Product-img/coupe-tall-2.webp",
+        "https://snspnzafvoamrzlelnjm.supabase.co/storage/v1/object/public/Product-img/coupe-tall-3.webp",
+        "https://snspnzafvoamrzlelnjm.supabase.co/storage/v1/object/public/Product-img/coupe-tall-4.webp"
+    ]}
+    />
+
+    <ProductInfo
+    title="Coupe Tall"
+    price={149}
+    description="From cocktails to desserts and everything in between."
+    size="200ml"/>
 </main>
 
 <style>
