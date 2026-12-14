@@ -17,4 +17,13 @@ export function getStaticPaths() {
         gap: 16px;
         padding: 20px;
     }
+
+    @media (min-width: 768px) {
+        .singleview{
+            grid-template-columns: 1.4fr 1fr;
+            gap: 32px;
+            padding: 32px;
+            align-items: start;
+        }
+    }
 </style>
