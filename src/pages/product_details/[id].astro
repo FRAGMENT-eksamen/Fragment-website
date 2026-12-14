@@ -1,0 +1,331 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+const endpoint = "https://snspnzafvoamrzlelnjm.supabase.co/rest/v1/Products?select=*";
+const key = "sb_publishable_w7BfWAsMDDvQdeRV6NKyaA_DjQ7h_yq";
+const options = {
+    method: "GET",
+    headers: {
+        apikey: key,
+    },
+};
+
+  const response = await fetch(endpoint, options);
+  const data = await response.json();
+
+  return data.map((post) => {
+    return {
+      params: { id: post.id },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props;
+---
+
+<Layout>
+
+    <main class="singleview">
+
+    <div class="product-gallery">
+        <div class="thumbnails">
+            {post.image_2 && <img src={post.image_2} alt={post.name} />}
+            {post.image_3 && <img src={post.image_3} alt={post.name} />}
+            {post.image_4 && <img src={post.image_4} alt={post.name} />}
+        </div>
+
+        <div class="main-image">
+            <img src={post.image} alt={post.name}>
+        </div>
+    </div>
+
+    <div class="product-content">
+        <h1>{post.name}</h1>
+        <p class="price">{post.price ?? post.price_double ?? post.price_table_set} DKK</p>
+
+        {post.description && <p>{post.description}</p>}
+
+        {post.size && <p>Size: {post.size}</p>}
+
+        <!-- "!= null" undersøger om priskollonnen har en værdi -->
+        {post.price != null && post.price_double != null && post.price_table_set != null && (
+            <div class="quantity">
+                <p>Quantity</p>
+
+                <div class="options">
+                        <label>
+                            <input type="radio" name="quantity" value={post.price} checked />
+                            <span>Single</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="quantity" value={post.price_double} />
+                            <span>Duo</span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="quantity" value={post.price_table_set} />
+                            <span>Table set (4 pcs)</span>
+                        </label>
+                </div>
+            </div>
+        )}
+
+        <div class="accordion">
+
+            {post.product_details && (
+                <details>
+                    <summary>Product details</summary>
+                    <p>{post.product_details}</p>
+                </details>
+            )}
+
+            {post.care_and_maintenance && (
+                <details>
+                    <summary>Care and maintenance</summary>
+                    <p>{post.care_and_maintenance}</p>
+                </details>
+            )}
+
+            {post.shipping_and_returns && (
+                <details>
+                    <summary>Shipping and returns</summary>
+                    <p>{post.shipping_and_returns}</p>
+                </details>
+            )}
+        </div>
+    </div>
+
+</main>
+</Layout>
+
+<style>
+
+.singleview{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 20px;
+}
+
+/* Billedegalleri */
+    .product-gallery{
+        display: grid;
+        grid-template-columns: 1fr 2.5fr;
+        gap: 4px;
+        align-items: stretch;
+    }
+
+    .thumbnails{
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .thumbnails img{
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        display: block;
+        cursor: pointer;
+    }
+
+    .main-image{
+        position: relative;
+        overflow: hidden;
+        min-height: 200px;
+    }
+
+    .main-image img{
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* Productinformation */
+    .product-content{
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        min-width: 0;
+    }
+
+    .product-content h1, .product-content p{
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+    }
+
+    .product-content h1{
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .product-content p{
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    .product-content .price{
+        font-size: 30px;
+        font-weight: 400;
+    }
+
+    .quantity{
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 8px;
+    }
+
+    .quantity p {
+        color: #505050;
+    }
+
+    .options{
+        display: flex;
+        gap: 12px;
+    }
+
+    .options label{
+        flex: 1;
+        min-width: 0;
+    }
+
+    .options input{
+        position: absolute;
+        opacity: 0;
+    }
+
+    .options span{
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        box-sizing: border-box;
+        border: 1px solid black;
+        border-radius: 50px;
+        padding: 10px 4px;
+        font-size: 13px;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .options input:checked + span{
+        background-color: black;
+        color: white;
+    }
+
+    .options input:focus-visible + span{
+        outline: 2px solid black;
+        outline-offset: 3px;
+    }
+
+    /* Accordion */
+
+    .accordion {
+        margin-top: 8px;
+    }
+
+    .accordion details{
+        border-bottom: 1px solid black;
+        padding: 18px 0;
+    }
+
+    .accordion summary{
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .accordion summary::-webkit-details-marker{
+        display: none;
+    }
+
+    .accordion summary::before{
+        content: "+";
+        font-weight: 600;
+        width: 12px;
+    }
+
+    .accordion details[open] summary::before{
+        content: "-";
+    }
+
+    .accordion details p{
+        margin-top: 16px;
+    }
+
+    @media (min-width: 768px) {
+        .singleview{
+            grid-template-columns: 1.4fr 1fr;
+            gap: 40px;
+            padding: 32px;
+            align-items: start;
+        }
+
+        .product-gallery{
+            gap: 8px;
+        }
+
+        .thumbnails{
+            gap: 8px;
+        }
+
+        .product-content h1{
+            font-size: 40px;
+        }
+
+        .product-content .price{
+            font-size: 32px;
+        }
+
+        .options{
+            gap: 16px;
+        }
+
+        .options span{
+            font-size: 14px;
+            padding: 12px 4px;
+        }
+    }
+
+</style>
+
+<script>
+    const mainImage = document.querySelector<HTMLImageElement>(".main-image img");
+    const thumbnails = document.querySelectorAll<HTMLImageElement>(".thumbnails img");
+
+    thumbnails.forEach((thumbnail) => {
+        thumbnail.addEventListener("click", () => {
+            if (mainImage) {
+                const previousImage = mainImage.src;
+
+                mainImage.src = thumbnail.src;
+                thumbnail.src = previousImage;
+            }
+        });
+    });
+
+    const price = document.querySelector(".product-content .price");
+    const quantities = document.querySelectorAll<HTMLInputElement>(".options input");
+
+    quantities.forEach((quantity) => {
+        quantity.addEventListener("change", () => {
+            if (price) {
+                price.textContent = quantity.value + " DKK";
+            }
+        });
+    });
+</script>
+
+
