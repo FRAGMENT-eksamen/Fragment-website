@@ -53,11 +53,12 @@
 
 <style>
 
-    .footer {
+
+.footer {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: 250px;
+  gap: clamp(30px, 10vw, 200px);
   text-align: left;
   font-family: "Helvetica Neue";
   padding-top: 2rem;
@@ -65,32 +66,22 @@
   padding-bottom: 3rem;
   border-bottom: solid 1px black;
 }
-/* .footer{
-    display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 30px;
-  font-family: "Helvetica Neue";
-  padding-top: 2rem;
-  border-top: solid 1px black;
-  padding-bottom: 3rem;
-  border-bottom: solid 1px black;
-} */
 
-.footer-column, a, p{
-    text-decoration: none;
-    color: inherit;
-    font-size: 15;
-    font-weight: 300;
+.footer-column, a, p {
+  text-decoration: none;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 300;
 }
 
-.footer-column h3{
-    font-size: 20;
+.footer-column h3 {
+  font-size: 20px;
 }
 
-.footer-column{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .footer-bottom {
@@ -106,41 +97,34 @@
 .footer-bottom a {
   text-decoration: none;
   color: inherit;
-  font-size: 15;
+  font-size: 15px;
   font-weight: 300;
 }
 
-.back-to-top{
-    text-decoration: underline;
+.back-to-top {
+  text-decoration: underline;
 }
-
-
 
 @media (max-width: 600px) {
   .footer {
     display: flex;
     flex-direction: column;
-   padding-left: 3rem;
+    padding-left: 3rem;
     gap: 35px;
-   
-  }
-  .footer-column a, p{
-    font-size: ;
   }
 
-  .footer-column:last-child{
+  .footer-column:last-child {
     align-self: flex-end;
     padding-right: 3rem;
   }
- 
-  .footer-logo{
+
+  .footer-logo {
     align-self: center;
   }
-   .footer-logo img {
+
+  .footer-logo img {
     width: 150px;
   }
-
-
 }
 
 </style>
