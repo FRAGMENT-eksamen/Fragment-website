@@ -349,9 +349,12 @@ import Knap from "../components/knapper.astro";
 
   // Gem kurven i browseren
 
-  function saveCart() {
-    localStorage.setItem("fragment-cart", JSON.stringify(cart));
-  }
+function saveCart() {
+  localStorage.setItem("fragment-cart", JSON.stringify(cart));
+
+  // Opdater antallet på kurveikonet i headeren
+  window.dispatchEvent(new Event("cart-updated"));
+}
 
 
   // Vis indholdet af kurven
