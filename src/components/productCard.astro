@@ -1,35 +1,60 @@
-
 ---
 const { product } = Astro.props;
 ---
 
 <article class="product-card">
-  <img src={product.image} alt={product.name} />
 
-  <div class="product-info">
-    <h2>{product.name}</h2>
+  <!-- Link til produktdetaljesiden -->
 
-    <p>
-      {product.price ?? product.price_table_set}
-      {product.price && product.price_table_set
-        ? ` - ${product.price_table_set}`
-        : ""}
-      DKK
-    </p>
-  </div>
+  <a href={`/product_details/${product.id}`} class="product-link">
+
+    <img src={product.image} alt={product.name} />
+
+    <div class="product-info">
+      <h2>{product.name}</h2>
+
+      <p>
+        {product.price ?? product.price_table_set}
+        {product.price && product.price_table_set
+          ? ` - ${product.price_table_set}`
+          : ""}
+        DKK
+      </p>
+    </div>
+
+  </a>
+
 </article>
 
 <style>
+  /* PRODUKTKORT */
+
   .product-card {
     width: 100%;
   }
+
+  /* LINK TIL PRODUKTDETALJER */
+
+  .product-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* PRODUKTBILLEDE */
 
   .product-card img {
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     display: block;
+    transition: transform 0.3s ease;
   }
+  .product-card img:hover {
+  transform: scale(1.03);
+}
+
+  /* PRODUKTINFORMATION */
 
   .product-info {
     display: flex;
@@ -37,7 +62,7 @@ const { product } = Astro.props;
     align-items: flex-start;
     gap: 4px;
     padding-top: 8px;
-}
+  }
 
   h2 {
     font-size: 18px;
@@ -49,6 +74,8 @@ const { product } = Astro.props;
     font-size: 16px;
     margin: 0;
   }
+
+  /* MOBILVERSION */
 
   @media (max-width: 768px) {
     h2 {
