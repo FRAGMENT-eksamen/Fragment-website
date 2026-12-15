@@ -3,6 +3,8 @@ import Header from '../components/header.astro';
 import Footer from '../components/footer.astro';
 import Knapper from '../components/knapper.astro';
 
+import '../styles/generel.css';
+
 import Fragment1 from '../assets/fragment1.webp';
 import Fragment2 from '../assets/fragment2.webp';
 import Fragment3 from '../assets/fragment3.webp';
@@ -135,14 +137,6 @@ import HvidLogo from '../assets/hvid-logo.svg';
 
   /* GENEREL STYLING – MOBILE FIRST */
 
-  body {
-    margin: 0;
-  }
-
-  main {
-    font-family: "Helvetica Neue", Helvetica, sans-serif;
-  }
-
   section {
     padding: 40px 37px;
   }
@@ -154,7 +148,6 @@ import HvidLogo from '../assets/hvid-logo.svg';
   }
 
   p {
-    font-size: 15px;
     line-height: 1.3;
     margin-bottom: 16px;
   }
@@ -173,49 +166,46 @@ import HvidLogo from '../assets/hvid-logo.svg';
     color: white;
     padding: 70px 15px 60px 45px;
 
-    /* Flexbox placerer elementerne under hinanden */
     display: flex;
     flex-direction: column;
   }
 
-  /* Overskrift */
-  .hero h1 {
-    order: 1; /* Vises som det første element */
+  /* Fælles styling af heroens tekst */
+  .hero h1,
+  .hero p {
     font-size: 18px;
-    font-weight: 700;
-    line-height: 1.4;
     width: 100%;
     max-width: 240px;
-    margin: 0 auto 10px;
     text-align: left;
+  }
+
+  /* Overskrift */
+  .hero h1 {
+    order: 1;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 auto 10px;
   }
 
   /* Brødtekst */
   .hero p {
-    order: 2; /* Vises efter overskriften */
-    font-size: 18px;
+    order: 2;
     font-weight: 400;
-    line-height: 1.3;
-    width: 100%;
-    max-width: 240px;
     margin: 0 auto;
-    text-align: left;
   }
 
   /* Det hvide logo */
   .hero-logo {
-    order: 3; /* Vises under teksten */
+    order: 3;
     width: 146px;
-
-    /* 50px luft over logoet og auto centrerer det */
     margin: 50px auto 0;
   }
 
-  /* Selve SVG-logoet */
+  /* Bevarer logoets proportioner */
   .hero-logo svg {
     display: block;
     width: 100%;
-    height: auto; /* Bevarer logoets proportioner */
+    height: auto;
   }
 
 
@@ -231,131 +221,79 @@ import HvidLogo from '../assets/hvid-logo.svg';
   }
 
 
-
   /* DESKTOP */
 
   @media (min-width: 769px) {
 
-/* HEADER – ÆNDRER KUN FARVER */
-
-/* Hvid venstre halvdel og bordeaux højre halvdel */
-:global(header) {
-  background: linear-gradient(
-    to right,
-    white 50%,
-    #490D2E 50%
-  ) !important;
-}
-
-/* Hvide navigationslinks */
-:global(header nav a) {
-  color: white !important;
-}
-
-/* Hvid indkøbskurv */
-:global(header .cart img) {
-  filter: brightness(0) invert(1);
-}
     /* HERO – DESKTOP */
 
-  .hero {
-  height: 450px; /* Heroens højde uden header */ /* Erstat px med en anden unit f.eks. rem */
+    .hero {
+      height: 450px;
+      padding: 0 7%;
 
-  box-sizing: border-box; /* Medregner padding i højden */
+      display: grid;
 
-  padding: 0 7%; /* 7% luft i begge sider */ /*erstat % med rem */
+      /* Venstre kolonne til tekst og højre til logo */
+      grid-template-columns: 53fr 47fr;
+      grid-template-rows: auto auto;
 
-  display: grid;
-
-  /* Venstre kolonne til tekst og højre til logo */
-  grid-template-columns: 53% 47%; /* prøv at bruge fr i stedet */
-
-  /* To rækker, der tilpasser sig indholdet */
-  grid-template-rows: auto auto;
-
-  /* Centrerer indholdets rækker lodret */
-  align-content: center;
-}
-
-    /* Overskrift i venstre kolonne */
-    .hero h1 {
-      order: 0; /* Nulstiller rækkefølgen fra mobil */
-      grid-column: 1;
-      grid-row: 1;
-      font-size: 21px;
-      font-weight: 700;
-      line-height: 1.4;
-      width: auto;
-
-      /* Fjerner mobilens begrænsning af tekstbredden */
-      max-width: none;
-
-      margin: 0 0 6px;
-      text-align: left;
+      /* Centrerer indholdet lodret */
+      align-content: center;
     }
 
-    /* Brødtekst i venstre kolonne */
+    /* Fælles styling af heroens tekst */
+    .hero h1,
     .hero p {
-      order: 0;
       grid-column: 1;
-      grid-row: 2;
       font-size: 21px;
-      font-weight: 400;
       line-height: 1.4;
       width: auto;
+    }
+
+    /* Overskrift */
+    .hero h1 {
+      grid-row: 1;
+      max-width: none;
+      margin: 0 0 6px;
+      align-self: end;
+    }
+
+    /* Brødtekst */
+    .hero p {
+      grid-row: 2;
       max-width: 320px;
       margin: 0;
-      text-align: left;
+      align-self: start;
     }
 
-    /* Det hvide logo i højre kolonne */
+    /* Logo i højre kolonne */
     .hero-logo {
-      order: 0;
       grid-column: 2;
-
-      /* Logoets grid-område går over begge rækker */
       grid-row: 1 / 3;
 
       width: 240px;
       margin: 0 auto;
 
-      /* Gør det muligt at styre logoets lagplacering */
-      position: relative;
-
-      /* Flytter logoet 60px mod højre og 160px op,
-         uden at flytte de andre elementer */
-      transform: translate(60px, -160px);
-
-      /* Giver logoet en højere lagplacering */
-      z-index: 11;
-
-      /* Containeren reserverer ikke højde til logoet.
-         Selve SVG-logoet er stadig synligt. */
-      height: 0;
+      /* Centrerer logoet lodret med teksten */
+      align-self: center;
     }
 
 
     /* FÆLLES LAYOUT FOR DE FIRE SEKTIONER */
 
-.about,
-.material,
-.everyday,
-.business {
-  display: grid;
+    .about,
+    .material,
+    .everyday,
+    .business {
+      display: grid;
 
-  /* To lige store kolonner til tekst og billede */
-  grid-template-columns: 1fr 1fr;
+      /* To lige store kolonner til tekst og billede */
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
 
-  /* Afstand mellem tekst og billede */
-  gap: 80px;
-
-  /* Centrerer tekst og billede lodret */
-  align-items: center;
-
-  /* 50px luft i top og bund.
-     7% luft i siderne, så teksten flugter med heroen */
-  padding: 50px 7%;
-}
+      padding: 50px 7%;
+    }
 
     /* Ekstra luft mellem hero og About-sektionen */
     .about {
@@ -377,13 +315,11 @@ import HvidLogo from '../assets/hvid-logo.svg';
     }
 
     .tekst p {
-      font-size: 16px;
       line-height: 1.5;
       margin: 0 0 16px;
     }
 
-    /* Rammer det sidste p-element og fjerner
-       den ekstra afstand under tekstafsnittet */
+    /* Fjerner afstanden under sidste tekstafsnit */
     .tekst p:last-of-type {
       margin-bottom: 0;
     }
@@ -395,7 +331,6 @@ import HvidLogo from '../assets/hvid-logo.svg';
     .material img,
     .everyday img,
     .business img {
-      width: 100%;
       max-width: 520px;
       height: auto;
       margin: 0;
@@ -415,8 +350,6 @@ import HvidLogo from '../assets/hvid-logo.svg';
     .everyday img {
       grid-column: 2;
       grid-row: 1;
-
-      /* Placerer billedet mod højre kant af kolonnen */
       justify-self: end;
     }
 
@@ -434,8 +367,6 @@ import HvidLogo from '../assets/hvid-logo.svg';
     .business .tekst {
       grid-column: 2;
       grid-row: 1;
-
-      /* Centrerer tekstblokken vandret i kolonnen */
       justify-self: center;
     }
 
@@ -443,7 +374,6 @@ import HvidLogo from '../assets/hvid-logo.svg';
     /* BUSINESS & LARGE ORDERS */
 
     .business .tekst {
-      /* Placerer tekstblokken øverst i rækken */
       align-self: start;
       padding-top: 60px;
     }
