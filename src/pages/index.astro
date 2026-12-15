@@ -72,38 +72,31 @@ const exploreProducts = [
         </div>
       </section>
 
-      <!-- ABOUT SEKTION -->
-      <section class="about-sektion">
-        <div class="container">
-          <picture>
-            <!-- Mobilbillede -->
-            <source
-              media="(max-width: 768px)"
-              srcset="/images/mobil_glas-billede.webp"
-            >
+     <!-- ABOUT SEKTION -->
+<section class="about-sektion">
+  <div class="container">
 
-            <!-- Desktopbillede -->
-            <img src="/images/glas_billede.webp" alt="">
-          </picture>
+    <img src="/images/about-forside.webp" alt="Fragment stainless steel tableware">
 
-          <div class="about-tekst">
-            <h2>Designed to stay.</h2>
+    <div class="about-tekst">
+      <h2>Designed to stay.</h2>
 
-            <p>
-              At Fragment, we create home décor pieces that are beautiful,
-              built to last, and tell a unique story. Our minimalist Danish
-              designs add a touch of cool elegance to your home. Committed
-              to sustainability, we ensure our products feel good to own.
-            </p>
+      <p>
+        At Fragment, we create home décor pieces that are beautiful,
+        built to last, and tell a unique story. Our minimalist Danish
+        designs add a touch of cool elegance to your home. Committed
+        to sustainability, we ensure our products feel good to own.
+      </p>
 
-            <Knapper
-              tekst="Read more"
-              link="/about"
-              variant="secondary"
-            />
-          </div>
-        </div>
-      </section>
+      <Knapper
+        tekst="Read more"
+        link="/about"
+        variant="secondary"
+      />
+    </div>
+
+  </div>
+</section>
     </main>
 
     <Footer />
@@ -234,21 +227,10 @@ const exploreProducts = [
 
 /* ABOUT SEKTION */
 
-/* .about-sektion {
-  width: 100%;
-  padding: 0 20px;
-} */
-
 .about-sektion .container {
   position: relative;
   height: 1100px;
   overflow: hidden;
-}
-
-.about-sektion picture {
-  display: block;
-  width: 100%;
-  height: 100%;
 }
 
 .about-sektion img {
@@ -258,15 +240,28 @@ const exploreProducts = [
   object-fit: cover;
 }
 
-/* Teksten placeres oven på billedet */
+/* Tekstboks med glaseffekt */
 .about-tekst {
   position: absolute;
   top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 30%;
+  width: 40%;
+  padding: 57px 59px;
+
   text-align: center;
   color: white;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 40px;
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 8px 32px rgba(0, 0, 0, 0.08);
 }
 
 .about-tekst h2 {
@@ -360,22 +355,23 @@ const exploreProducts = [
 
   /* ABOUT SEKTION */
 
-  .about-sektion .container {
-    height: 650px;
-  }
+.about-sektion .container {
+  height: 750px;
+}
 
-  .about-tekst {
-    width: 50%;
-    top: 45%;
-  }
+.about-tekst {
+  width: 70%;
+  padding: 40px 45px;
+  top: 40%;
+}
 
-  .about-tekst h2 {
-    font-size: 20px;
-  }
+.about-tekst h2 {
+  font-size: 20px;
+}
 
-  .about-sektion p {
-    font-size: 15px;
-  }
+.about-tekst p {
+  font-size: 15px;
+}
 
 }
 
