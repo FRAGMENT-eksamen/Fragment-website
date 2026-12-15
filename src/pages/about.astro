@@ -37,8 +37,8 @@ import HvidLogo from '../assets/hvid-logo.svg';
 
       <!-- ABOUT FRAGMENT -->
 
-      <section class="about">
-        <div class="tekst">
+      <section class="about image-text-layout">
+        <div class="tekst text-content">
           <h2>About FRAGMENT</h2>
 
           <p>
@@ -65,8 +65,8 @@ import HvidLogo from '../assets/hvid-logo.svg';
 
       <!-- MATERIAL -->
 
-      <section class="material">
-        <div class="tekst">
+      <section class="material image-text-layout">
+        <div class="tekst text-content">
           <h2>304 stainless steel</h2>
 
           <p>
@@ -88,8 +88,8 @@ import HvidLogo from '../assets/hvid-logo.svg';
 
       <!-- EVERYDAY LIFE -->
 
-      <section class="everyday">
-        <div class="tekst">
+      <section class="everyday image-text-layout">
+        <div class="tekst text-content">
           <h2>Designed for everyday life</h2>
 
           <p>
@@ -110,8 +110,8 @@ import HvidLogo from '../assets/hvid-logo.svg';
 
       <!-- BUSINESS -->
 
-      <section class="business">
-        <div class="tekst">
+      <section class="business image-text-layout">
+        <div class="tekst text-content">
           <h2>Business & large orders</h2>
 
           <p>
@@ -135,7 +135,7 @@ import HvidLogo from '../assets/hvid-logo.svg';
 
 <style>
 
-  /* GENEREL STYLING – MOBILE FIRST */
+  /* GENEREL STYLING FOR ABOUT – MOBILE FIRST */
 
   section {
     padding: 40px 37px;
@@ -148,7 +148,6 @@ import HvidLogo from '../assets/hvid-logo.svg';
   }
 
   p {
-    line-height: 1.3;
     margin-bottom: 16px;
   }
 
@@ -156,6 +155,23 @@ import HvidLogo from '../assets/hvid-logo.svg';
     width: 100%;
     display: block;
     margin-top: 40px;
+  }
+
+  /* Tilpasser det fælles layout på mobil */
+  .image-text-layout {
+    display: block;
+  }
+
+  /* Fjerner begrænsningen af tekstbredden på mobil */
+  .text-content {
+    max-width: none;
+  }
+
+  /* Bevarer den oprindelige linjeafstand på mobil */
+  @media (width < 769px) {
+    p {
+      line-height: 1.3;
+    }
   }
 
 
@@ -281,17 +297,10 @@ import HvidLogo from '../assets/hvid-logo.svg';
 
     /* FÆLLES LAYOUT FOR DE FIRE SEKTIONER */
 
-    .about,
-    .material,
-    .everyday,
-    .business {
+    /* Genbruger kolonner og centrering fra generel.css */
+    .image-text-layout {
       display: grid;
-
-      /* To lige store kolonner til tekst og billede */
-      grid-template-columns: 1fr 1fr;
       gap: 80px;
-      align-items: center;
-
       padding: 50px 7%;
     }
 
@@ -303,20 +312,15 @@ import HvidLogo from '../assets/hvid-logo.svg';
 
     /* TEKST I SEKTIONERNE */
 
-    .tekst {
+    /* Genbruger tekstbredden fra generel.css */
+    .text-content {
       max-width: 450px;
-      width: 100%;
     }
 
     .tekst h2 {
       font-size: 21px;
       text-align: left;
-      margin: 0 0 40px;
-    }
-
-    .tekst p {
-      line-height: 1.5;
-      margin: 0 0 16px;
+      margin-bottom: 40px;
     }
 
     /* Fjerner afstanden under sidste tekstafsnit */
@@ -327,10 +331,7 @@ import HvidLogo from '../assets/hvid-logo.svg';
 
     /* FÆLLES STYLING AF BILLEDER */
 
-    .about img,
-    .material img,
-    .everyday img,
-    .business img {
+    .image-text-layout img {
       max-width: 520px;
       height: auto;
       margin: 0;
