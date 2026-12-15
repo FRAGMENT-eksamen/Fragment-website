@@ -1,0 +1,323 @@
+/* ============================================
+   1. GRUNDINDSTILLINGER
+   Udgangspunkt: Alle sider
+============================================ */
+
+/* Sikrer at padding og border medregnes i elementernes bredde og højde */
+* {
+  box-sizing: border-box;
+}
+
+/* Giver mulighed for smooth scrolling ved interne links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fjerner browserens standardmargin og padding
+   samt definerer den fælles skrifttype */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Sikrer at main fylder hele sidens bredde */
+main {
+  width: 100%;
+}
+
+/* ============================================
+   2. TYPOGRAFI
+   Udgangspunkt: Forside, Shop, About, Shipping og Terms
+============================================ */
+
+/* Fælles skrifttype og fjerner standard topmargin */
+h1,
+h2,
+h3,
+h4,
+p {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  margin-top: 0;
+}
+
+/* Generel H1-styling
+   Udgangspunkt: Forside og Shop */
+h1 {
+  font-size: 32px;
+  font-weight: 500;
+}
+
+/* Generel H2-styling
+   Udgangspunkt: Forside og About */
+h2 {
+  font-size: 28px;
+  font-weight: 500;
+}
+
+/* Generel H3-styling
+   Til brug for mindre underoverskrifter */
+h3 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* Generel brødtekst
+   Udgangspunkt: Forside og About */
+p {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* Fjerner standard understregning og bevarer tekstfarven på links
+   Udgangspunkt: Footer og navigationslinks */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================
+   3. GENERELLE SEKTIONER OG CONTAINERS
+   Udgangspunkt: Forside, Shop og About
+============================================ */
+
+/* Generel sektion med luft over og under indholdet
+   Kan bruges på tværs af undersider */
+.section {
+  width: 100%;
+  padding: 80px 0;
+}
+
+/* Container med begrænset bredde og centreret indhold
+   Udgangspunkt: Shop (.shop-products)
+   Kan bruges til at holde indhold inden for en bestemt bredde */
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Smallere container til tekstindhold
+   Udgangspunkt: Shipping og Returns (.shipping-sektion og .refund-sektion)
+   Bruges til at sikre en behagelig læsebredde */
+.text-container {
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   4. GENERELLE LAYOUTS
+   Udgangspunkt: Shop og About
+============================================ */
+
+/* Generelt grid-layout
+   Udgangspunkt: Shop (.product-grid) og Forside (.explore_cards) */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+/* Grid med to lige store kolonner
+   Udgangspunkt: Shop (.product-block) og About (.about, .material osv.)
+   Kan bruges til opdeling af tekst, billeder og produkter */
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Generelt flex-layout til centrering af indhold
+   Udgangspunkt: Forside (.sektion1_hero) og Shop (.hero-text) */
+.flex {
+  display: flex;
+  align-items: center;
+}
+
+/* ============================================
+   5. GENERELLE BILLEDER OG TEKST
+   Udgangspunkt: Forside, Shop og About
+============================================ */
+
+/* Generel opdeling af tekst og billede i to kolonner
+   Udgangspunkt: About (.about, .material, .everyday og .business)
+   Kan bruges på sider, hvor tekst og billede skal stå ved siden af hinanden */
+.image-text-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  align-items: center;
+}
+
+/* Begrænser tekstens bredde
+   Udgangspunkt: About (.tekst) */
+.text-content {
+  width: 100%;
+  max-width: 450px;
+}
+
+/* Generel container til billeder
+   Udgangspunkt: Shop (.mood-image) og Forside (.explore_cards) */
+.image-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Sørger for at billeder fylder containeren uden at blive forvrænget */
+.image-container img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================
+   6. GENERELLE TEKSTSTYLINGER
+   Udgangspunkt: Forside og About
+============================================ */
+
+/* Centrerer tekst
+   Udgangspunkt: Forside (.explore_collection) */
+.text-center {
+  text-align: center;
+}
+
+/* Placering af tekst oven på et billede
+   Udgangspunkt: Forside (.about-tekst) */
+.text-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+}
+
+/* ============================================
+   7. INFORMATIONSSIDER
+   Udgangspunkt: Shipping & Returns og Terms & Conditions
+============================================ */
+
+/* Fælles grundlayout til informationssider
+   Udgangspunkt: Shipping (.vilkaar-side)
+   Giver plads til header og luft under indholdet */
+.vilkaar-side,
+.terms-side {
+  width: 100%;
+  padding: 180px 20px 120px;
+  text-align: left;
+}
+
+/* Begrænser bredden på tekstsektionerne
+   Udgangspunkt: Shipping (.shipping-sektion og .refund-sektion)
+   Sikrer en overskuelig læsebredde */
+.vilkaar-side section,
+.terms-side section {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* Hovedoverskrifter på informationssider
+   Udgangspunkt: Shipping (.vilkaar-side h1) */
+.vilkaar-side h1,
+.terms-side h1 {
+  font-size: 42px;
+  font-weight: 400;
+  margin: 0 0 50px;
+}
+
+/* Underoverskrifter på informationssider
+   Udgangspunkt: Shipping (.vilkaar-side h2) */
+.vilkaar-side h2,
+.terms-side h2 {
+  font-size: 21px;
+  font-weight: 400;
+  margin: 45px 0 20px;
+}
+
+/* Brødtekst på informationssider
+   Udgangspunkt: Shipping (.vilkaar-side p) */
+.vilkaar-side p,
+.terms-side p {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.8;
+  margin: 0 0 25px;
+}
+
+/* ============================================
+   8. RESPONSIVITET – MOBIL
+   Udgangspunkt: Alle sider
+============================================ */
+
+@media (max-width: 768px) {
+  /* Reducerer afstand mellem sektioner
+     Udgangspunkt: Forside og Shop */
+  .section {
+    padding: 40px 0;
+  }
+
+  /* Tilpasser containerens sidemargener
+     Udgangspunkt: Shop (.shop-products) */
+  .container {
+    padding: 0 16px;
+  }
+
+  /* Gør to-kolonne-layouts til én kolonne på mobil
+     Udgangspunkt: Shop (.product-block) og About (.about, .material osv.) */
+  .grid-2,
+  .image-text-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Ændrer flex-layout til lodret placering
+     Udgangspunkt: Forside og Shop */
+  .flex {
+    flex-direction: column;
+  }
+
+  /* Reducerer overskrifternes størrelse på mobil
+     Udgangspunkt: Forside, Shop og About */
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  /* Tilpasser brødteksten til mindre skærme
+     Udgangspunkt: Forside, Shop og About */
+  p {
+    font-size: 15px;
+  }
+
+  /* Informationssider – mobil
+     Udgangspunkt: Shipping (.vilkaar-side) */
+  .vilkaar-side,
+  .terms-side {
+    padding: 130px 7% 80px;
+  }
+
+  .vilkaar-side h1,
+  .terms-side h1 {
+    font-size: 32px;
+    margin-bottom: 35px;
+  }
+
+  .vilkaar-side h2,
+  .terms-side h2 {
+    font-size: 19px;
+    margin: 35px 0 15px;
+  }
+
+  .vilkaar-side p,
+  .terms-side p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}

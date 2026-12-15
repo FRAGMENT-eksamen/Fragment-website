@@ -27,9 +27,11 @@ import LogoMobile from "../assets/logo_lille.svg";
         </button>
 
         <a href="/cart" class="cart" aria-label="Shopping cart">
-            <img src="/img/cart_stor.svg" class="desktop" alt="" />
-            <img src="/img/cart_lille.svg" class="mobile" alt="" />
-        </a>
+    <img src="/img/cart_stor.svg" class="desktop" alt="" />
+    <img src="/img/cart_lille.svg" class="mobile" alt="" />
+
+    <span id="cart-count" class="cart-count" hidden>0</span>
+</a>
     </div>
 </header>
 
@@ -37,20 +39,22 @@ import LogoMobile from "../assets/logo_lille.svg";
     /* Desktop */
 
     header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 40px 80px;
-        background: transparent;
-        position: relative;
-        z-index: 10;
-    }
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 40px 0;
+    background: transparent;
+    position: relative;
+    z-index: 10;
+}
 
     .navigation {
-        display: flex;
-        align-items: center;
-        gap: 32px;
-    }
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    justify-self: end;
+    padding-right: 80px;
+}
 
     nav {
         display: flex;
@@ -71,15 +75,45 @@ import LogoMobile from "../assets/logo_lille.svg";
     }
 
     .logo,
-    .cart {
-        display: flex;
-        align-items: center;
-    }
+.cart {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    justify-self: center;
+}
 
     .mobile,
     .burger {
         display: none;
     }
+
+/* ANTAL PRODUKTER I KURVEN */
+
+.cart {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    background-color: #460e2c;
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cart-count[hidden] {
+    display: none;
+}
 
     /* Mobil */
 
@@ -104,11 +138,12 @@ import LogoMobile from "../assets/logo_lille.svg";
         }
 
         .navigation {
-            grid-column: 3;
-            grid-row: 1;
-            justify-self: end;
-            gap: 12px;
-        }
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    gap: 12px;
+    padding-right: 0;
+}
 
         /* Burgermenu */
 
@@ -174,6 +209,13 @@ import LogoMobile from "../assets/logo_lille.svg";
             transform: translateY(-5px) rotate(-45deg);
         }
         /* Her vælger vi den nederste streg, flytter den 5 px op og roterer den 45 grader i modsatte retning. */
+        /* Antal produkter i kurven */
+
+.cart-count {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+}
     }
 </style>
 
@@ -195,4 +237,47 @@ import LogoMobile from "../assets/logo_lille.svg";
             }
         });
     }
+    // ANTAL PRODUKTER I KURVEN
+
+function updateCartCount() {
+
+    // Hent den gemte kurv
+    const savedCart = localStorage.getItem("fragment-cart");
+
+    let cart = [];
+
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+    }
+
+    // Beregn det samlede antal produkter
+    let total = 0;
+
+    for (const product of cart) {
+        total = total + product.quantity;
+    }
+
+    // Find cirklen i headeren
+    const cartCount = document.getElementById("cart-count");
+
+    if (cartCount) {
+        cartCount.textContent = String(total);
+
+        // Skjul cirklen, hvis kurven er tom
+        if (total === 0) {
+            cartCount.hidden = true;
+        } else {
+            cartCount.hidden = false;
+        }
+    }
+}
+
+// Vis antallet, når siden åbnes
+updateCartCount();
+
+// Opdater antallet, når kurven ændres
+window.addEventListener("cart-updated", updateCartCount);
+
+// Opdater antallet, når brugeren går tilbage
+window.addEventListener("pageshow", updateCartCount);
 </script>
