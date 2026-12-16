@@ -7,11 +7,11 @@ import "../styles/generel.css"
 
 // Produkt-ID'er fra Supabase
 const exploreProducts = [
-  { id: "PRODUKT_ID_1" },
-  { id: "PRODUKT_ID_2" },
-  { id: "PRODUKT_ID_3" },
-  { id: "PRODUKT_ID_4" },
-  { id: "PRODUKT_ID_5" }
+  { id: "cup" },
+  { id: "coupe-tall" },
+  { id: "bowl-m" },
+  { id: "egg-cup" },
+  { id: "bowl-l" }
 ];
 ---
 
@@ -46,7 +46,7 @@ const exploreProducts = [
         <div class="container">
           <div class="explore_cards">
             {exploreProducts.map((produkt, index) => (
-              <a href={`/productdetails?id=${produkt.id}`}>
+              <a href={`/product_details/${produkt.id}`}>
                 <img
                   class="explore_normal"
                   src={`/images/explore${index + 1}.webp`}
