@@ -119,13 +119,16 @@ const products = await response.json();
   }
 
   .hero-text {
-    background-color: #490D2E;
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 80px 110px;
-  }
+  background-color: #490D2E;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 110px;
+
+  /* Aligner teksten med produktsektionen */
+  padding-left: max(20px, 100% - 580px);
+}
 
   .shop-hero img {
     width: 100%;

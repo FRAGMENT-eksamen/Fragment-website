@@ -31,7 +31,7 @@ import HvidLogo from '../assets/hvid-logo.svg';
           <HvidLogo />
         </div>
 
-        <h1>Welcome to FRAGMENT</h1>
+        <h1>Welcome to Fragment</h1>
         <p>Where innovative design meets functional elegance.</p>
       </section>
 
@@ -232,18 +232,17 @@ import HvidLogo from '../assets/hvid-logo.svg';
     /* HERO – DESKTOP */
 
     .hero {
-      height: 450px;
-      padding: 0 7%;
+  height: 450px;
 
-      display: grid;
+  /* Samme sidemargener som indholdet nedenunder */
+  padding: 0 max(20px, 50% - 580px);
 
-      /* Venstre kolonne til tekst og højre til logo */
-      grid-template-columns: 53fr 47fr;
-      grid-template-rows: auto auto;
+  display: grid;
+  grid-template-columns: 53fr 47fr;
+  grid-template-rows: auto auto;
 
-      /* Centrerer indholdet lodret */
-      align-content: center;
-    }
+  align-content: center;
+}
 
     /* Fælles styling af heroens tekst */
     .hero h1,
