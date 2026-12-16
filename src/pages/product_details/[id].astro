@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/header.astro";
 import Footer from "../../components/footer.astro";
 
+import '../../styles/generel.css';
 
 // Hent produkterne og opret en side for hvert ID
 export async function getStaticPaths() {
@@ -53,7 +54,7 @@ const hasAllPrices =
 <Layout>
   <Header />
 
-  <main class="singleview">
+  <main class="singleview container">
     <!-- BILLEDEGALLERI -->
     <div class="product-gallery">
       <div class="thumbnails">
@@ -148,7 +149,7 @@ const hasAllPrices =
     display: grid;
     grid-template-columns: 1fr;
     gap: 24px;
-    padding: 20px;
+    padding-bottom: 60px;
   }
 
   /* BILLEDEGALLERI */
@@ -335,8 +336,9 @@ const hasAllPrices =
     .singleview {
       grid-template-columns: 1.4fr 1fr;
       gap: 40px;
-      padding: 32px;
       align-items: start;
+      padding-bottom: 80px;
+      padding-top: 50px;
     }
 
     .product-gallery {
