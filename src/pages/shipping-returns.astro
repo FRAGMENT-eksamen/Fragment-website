@@ -1,22 +1,11 @@
 
 ---
-import Header from '../components/header.astro';
-import Footer from '../components/footer.astro';
-import "../styles/generel.css"
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shipping & Returns – Fragment</title>
-  <meta name="description" content="Fragment shipping and returns policy." />
-</head>
+<Layout title="Shipping & Returns | Fragment">
 
-<body>
-  <Header />
-
-  <main class="vilkaar-side">
+  <div class="vilkaar-side">
 
     <section class="shipping-sektion">
       <h1>Shipping policy</h1>
@@ -124,11 +113,9 @@ import "../styles/generel.css"
     </section>
 
 
-  </main>
+  </div>
 
-  <Footer />
-</body>
-</html>
+</Layout>
 
 <style>
 .refund-sektion {

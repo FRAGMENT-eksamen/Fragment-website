@@ -1,9 +1,7 @@
 
 ---
-import Header from '../components/header.astro'
-import Footer from '../components/footer.astro';
-import Knapper from '../components/knapper.astro'
-import "../styles/generel.css"
+import Layout from '../layouts/Layout.astro';
+import Knapper from '../components/knapper.astro';
 
 // Produkt-ID'er fra Supabase
 const exploreProducts = [
@@ -15,20 +13,9 @@ const exploreProducts = [
 ];
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Discover Fragment – Danish design in stainless steel." />
-    <title>Fragment – Stainless Steel Design</title>
-  </head>
-
-  <body id="top">
-    <Header />
-
-    <main>
+<Layout title="Fragment – Stainless Steel Design">
       <!-- HERO SEKTION -->
-      <section class="hero">
+      <section class="hero" id="top">
         <div class="sektion1_hero">
           <img src="/images/hero-logo.webp" alt="">
           <p>Stainless steel tableware.</p>
@@ -97,11 +84,7 @@ const exploreProducts = [
 
   </div>
 </section>
-    </main>
-
-    <Footer />
-  </body>
-</html>
+</Layout>
 
 <style>
 

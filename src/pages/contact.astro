@@ -1,21 +1,11 @@
 
 ---
-import Header from '../components/header.astro';
-import Footer from '../components/footer.astro';
+import Layout from "../layouts/Layout.astro";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Contact Fragment – General and business enquiries." />
-    <title>Contact – Fragment</title>
-  </head>
+<Layout title="Contact | Fragment">
 
-  <body>
-    <Header />
-
-    <main class="kontakt-side">
+  <div class="kontakt-side">
 
       <section class="kontakt-intro">
 
@@ -78,17 +68,12 @@ import Footer from '../components/footer.astro';
 
       </section>
 
-    </main>
+  </div>
 
-    <Footer />
-  </body>
-</html>
+</Layout>
 
 <style>
-:global(body) {
-  margin: 0;
-  padding: 0;
-}
+
 
 .kontakt-side {
   width: 100%;

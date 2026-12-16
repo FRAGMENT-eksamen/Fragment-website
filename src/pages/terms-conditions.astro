@@ -1,22 +1,11 @@
 
 ---
-import Header from '../components/header.astro';
-import Footer from '../components/footer.astro';
-import "../styles/generel.css"
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms of Service – Fragment</title>
-  <meta name="description" content="Fragment terms of service." />
-</head>
+<Layout title="Terms of Service | Fragment">
 
-<body>
-  <Header />
-
-  <main class="vilkaar-side">
+  <div class="vilkaar-side">
 
     <section class="vilkaar-indhold">
 
@@ -79,11 +68,9 @@ import "../styles/generel.css"
 
     </section>
 
-  </main>
+  </div>
 
-  <Footer />
-</body>
-</html>
+</Layout>
 
 <style>
 

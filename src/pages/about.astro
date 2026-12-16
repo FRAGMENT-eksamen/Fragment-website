@@ -1,9 +1,6 @@
 ---
-import Header from '../components/header.astro';
-import Footer from '../components/footer.astro';
+import Layout from '../layouts/Layout.astro';
 import Knapper from '../components/knapper.astro';
-
-import '../styles/generel.css';
 
 import Fragment1 from '../assets/fragment1.webp';
 import Fragment2 from '../assets/fragment2.webp';
@@ -12,17 +9,7 @@ import Fragment4 from '../assets/fragment4.webp';
 import HvidLogo from '../assets/hvid-logo.svg';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About – Fragment</title>
-  </head>
-
-  <body>
-    <Header />
-
-    <main>
+<Layout title="About | Fragment">
 
       <!-- HERO -->
 
@@ -127,11 +114,7 @@ import HvidLogo from '../assets/hvid-logo.svg';
         <img src={Fragment4.src} alt="Fragment steel collection" />
       </section>
 
-    </main>
-
-    <Footer />
-  </body>
-</html>
+  </Layout>
 
 <style>
 

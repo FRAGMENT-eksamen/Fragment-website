@@ -1,10 +1,6 @@
 ---
 // @ts-nocheck
 import Layout from "../../layouts/Layout.astro";
-import Header from "../../components/header.astro";
-import Footer from "../../components/footer.astro";
-
-import '../../styles/generel.css';
 
 // Hent produkterne og opret en side for hvert ID
 export async function getStaticPaths() {
@@ -51,10 +47,9 @@ const hasAllPrices =
   post.price_table_set != null;
 ---
 
-<Layout>
-  <Header />
+<Layout title={post.name + " | Fragment"}>
 
-  <main class="singleview container">
+  <div class="singleview container">
     <!-- BILLEDEGALLERI -->
     <div class="product-gallery">
       <div class="thumbnails">
@@ -138,9 +133,8 @@ const hasAllPrices =
         )}
       </div>
     </div>
-  </main>
+  </div>
 
-  <Footer />
 </Layout>
 
 <style>

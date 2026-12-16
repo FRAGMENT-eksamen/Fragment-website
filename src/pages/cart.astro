@@ -1,21 +1,12 @@
 ---
-import Header from "../components/header.astro";
-import Footer from "../components/footer.astro";
+import Layout from "../layouts/Layout.astro";
 import Knap from "../components/knapper.astro";
 import "../styles/generel.css";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cart | Fragment</title>
-  </head>
+<Layout title="Cart | Fragment">
 
-  <body>
-    <Header />
-
-    <main class="cart">
+  <div class="cart">
 
       <!-- TOM INDKØBSKURV -->
 
@@ -101,11 +92,9 @@ import "../styles/generel.css";
 
       </template>
 
-    </main>
+  </div>
 
-    <Footer />
-  </body>
-</html>
+</Layout>
 
 
 <style>
